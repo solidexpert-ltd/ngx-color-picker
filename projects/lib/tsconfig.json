@@ -6,17 +6,14 @@
     "declaration": true,
     "inlineSources": true,
     "stripInternal": true,
-    "types": [],
-    "lib": [
-      "dom",
-      "es2022"
-    ]
+    "types": []
   },
   "angularCompilerOptions": {
     "skipTemplateCodegen": true,
     "strictMetadataEmit": true,
     "enableResourceInlining": true,
-    "compilationMode": "partial"
+    "compilationMode": "partial",
+    "strictTemplates": false
   },
   "exclude": [
     "src/test.ts",

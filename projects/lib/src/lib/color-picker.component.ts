@@ -11,16 +11,11 @@ import {
   TemplateRef,
   NgZone,
   PLATFORM_ID,
-  inject
+  inject,
+  ChangeDetectionStrategy
 } from '@angular/core'
 
-import {
-  DOCUMENT,
-  isPlatformBrowser,
-  NgForOf,
-  NgIf,
-  NgTemplateOutlet
-} from '@angular/common'
+import { DOCUMENT, isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 
 import {
   calculateAutoPositioning,
@@ -47,7 +42,8 @@ const SUPPORTS_TOUCH = typeof window !== 'undefined' && 'ontouchstart' in window
   templateUrl: './color-picker.component.html',
   styleUrls: ['./color-picker.component.css'],
   encapsulation: ViewEncapsulation.None,
-  imports: [SliderDirective, TextDirective, NgIf, NgForOf, NgTemplateOutlet]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [SliderDirective, TextDirective, NgTemplateOutlet]
 })
 export class ColorPickerComponent implements OnInit, OnDestroy, AfterViewInit {
   private ngZone = inject(NgZone)

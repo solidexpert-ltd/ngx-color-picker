@@ -1,16 +1,17 @@
-import { Component, inject } from '@angular/core'
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 
 import {
   ColorPickerService,
   Cmyk,
   ColorPickerDirective,
-} from 'ngx-color-picker'
+} from '@solidexpert/ngx-color-picker'
 
 @Component({
   selector: 'app',
   styleUrls: ['app.component.css'],
   templateUrl: 'app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FormsModule, ColorPickerDirective],
 })
 export class AppComponent {

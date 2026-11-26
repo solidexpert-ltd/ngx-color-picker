@@ -1,17 +1,17 @@
 {
   "license": "MIT",
-  "version": "20.1.1",
-  "name": "ngx-color-picker",
-  "description": "Color picker widget for Angular",
-  "bugs": "https://github.com/zefoy/ngx-color-picker/issues",
+  "version": "22.0.0",
+  "name": "@solidexpert/ngx-color-picker",
+  "description": "Color picker widget for Angular. Maintained by solidexpert-ltd. Original project: https://github.com/zefoy/ngx-color-picker",
+  "bugs": "https://github.com/solidexpert-ltd/ngx-color-picker/issues",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zefoy/ngx-color-picker.git",
+    "url": "https://github.com/solidexpert-ltd/ngx-color-picker.git",
     "directory": "projects/lib"
   },
   "peerDependencies": {
-    "@angular/common": ">=19.0.0",
-    "@angular/core": ">=19.0.0",
-    "@angular/forms": ">=19.0.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0"
   }
 }

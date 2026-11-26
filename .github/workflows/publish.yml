@@ -1,0 +1,76 @@
+name: Publish to npm
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Set publish version
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+
+          const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+          const write = (file, pkg) => fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + '\n');
+
+          const rootPath = path.resolve('package.json');
+          const libPath = path.resolve('projects/lib/package.json');
+          const root = read(rootPath);
+          const source =
+            (root.devDependencies && root.devDependencies['@angular/core']) ||
+            (root.dependencies && root.dependencies['@angular/core']) ||
+            (root.peerDependencies && root.peerDependencies['@angular/core']);
+
+          if (!source) {
+            throw new Error('Unable to determine Angular version from dependencies.');
+          }
+
+          const angularMajor = String(source).replace(/^[^0-9]*/, '').split('.')[0];
+          const buildNumber = process.env.GITHUB_RUN_NUMBER;
+
+          if (!buildNumber) {
+            throw new Error('GITHUB_RUN_NUMBER is not defined.');
+          }
+
+          const nextVersion = `${angularMajor}.0.${buildNumber}`;
+
+          root.version = nextVersion;
+          write(rootPath, root);
+
+          const lib = read(libPath);
+          lib.version = nextVersion;
+          write(libPath, lib);
+
+          console.log(`Updated package version to ${nextVersion}`);
+          NODE
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish to npm
+        working-directory: dist/lib
+        run: |
+          if [ -n "${NPM_CONFIG_USERCONFIG:-}" ] && [ -f "$NPM_CONFIG_USERCONFIG" ]; then
+            sed -i '/_authToken/d' "$NPM_CONFIG_USERCONFIG"
+          fi
+          unset NODE_AUTH_TOKEN
+          npm publish --access public --tag latest

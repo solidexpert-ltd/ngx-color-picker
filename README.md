@@ -1,16 +1,18 @@
-# Angular Color Picker
+# @solidexpert/ngx-color-picker
 
-<a href="https://badge.fury.io/js/ngx-color-picker"><img src="https://badge.fury.io/js/ngx-color-picker.svg" align="right" alt="npm version" height="18"></a>
+Maintained by [solidexpert-ltd](https://github.com/solidexpert-ltd).
+
+Original project: https://github.com/zefoy/ngx-color-picker
 
 This is a simple color picker based on the cool angular2-color-picker by Alberplz.
 
-This documentation is for the latest version which requires Angular version newer than 2 major versions prior to the current latest version. For older Angular versions you need to use an older version of this library.
+Copyright (c) 2016 Zef Oy. See [LICENSE.md](LICENSE.md).
+
+This documentation is for the solidexpert maintenance line, built with Angular 22. Peers accept Angular ^22.
 
 ### Quick links
 
-[Example application](https://zefoy.github.io/ngx-color-picker/)
- |
-[StackBlitz example](https://stackblitz.com/github/zefoy/ngx-color-picker/tree/main)
+Original example: https://zefoy.github.io/ngx-color-picker/
 
 ### Building the library
 
@@ -29,13 +31,13 @@ npm run start
 ### Installing and usage
 
 ```bash
-npm install ngx-color-picker --save
+npm install @solidexpert/ngx-color-picker --save
 ```
 
 ##### Import the library into your component:
 
 ```javascript
-import { ColorPickerDirective } from 'ngx-color-picker';
+import { ColorPickerDirective } from '@solidexpert/ngx-color-picker';
 
 @Component({
   // ...
