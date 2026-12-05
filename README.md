@@ -1,5 +1,11 @@
 # @solidexpert/ngx-color-picker
 
+<!-- solidexpert-ecosystem-start -->
+[![npm version](https://img.shields.io/npm/v/%40solidexpert%2Fngx-color-picker?color=cb3837&label=npm)](https://www.npmjs.com/package/@solidexpert/ngx-color-picker) [![Docs](https://img.shields.io/badge/docs-docs.solid.expert-3f78e0)](https://docs.solid.expert/library/ngx-color-picker) [![Maintained by Solidexpert](https://img.shields.io/badge/maintained%20by-solid.expert-1f2937)](https://solid.expert)
+
+> **Documentation:** [https://docs.solid.expert/library/ngx-color-picker](https://docs.solid.expert/library/ngx-color-picker) · **npm:** [`@solidexpert/ngx-color-picker`](https://www.npmjs.com/package/@solidexpert/ngx-color-picker) · **GitHub:** [solidexpert-ltd/ngx-color-picker](https://github.com/solidexpert-ltd/ngx-color-picker) · **Website:** [solid.expert](https://solid.expert)
+<!-- solidexpert-ecosystem-end -->
+
 Maintained by [solidexpert-ltd](https://github.com/solidexpert-ltd).
 
 Original project: https://github.com/zefoy/ngx-color-picker
